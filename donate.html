@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate | REACH WA (mockup)</title>
+<meta name="claude:search" content="Mockup of a proposed REACH WA donate page for Board review, styled like the reachwa.org Squarespace site. Shows a hero with a give button, what gifts fund, a Lobby Day sponsor card, other ways to help, and the non-deductible tax line.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* REACH WA mockup styles: matches reachwa.org (Squarespace 7.1, Poppins, off-white ground, black pill buttons) */
+:root{--bg:#f4f3ef;--ink:#111;--muted:#4a4a4a;--teal:#154548;--teal2:#2f7d7f;--terra:#c2774a;--line:#dcd9d2;--w:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:clamp(20px,2vw,24px)}
+p{margin:0 0 1em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.center{text-align:center}
+.btn{display:inline-block;background:#000;color:#fff;text-decoration:none;font-weight:500;padding:14px 40px;border-radius:300px;border:0;font:500 16px Poppins,sans-serif;cursor:pointer;min-height:44px}
+.btn:hover{opacity:.85}
+.btn.light{background:#fff;color:#000}
+.btn.terra{background:var(--terra)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+section{padding:clamp(56px,8vw,110px) 0}
+.small{font-size:14px;color:var(--muted)}
+
+/* review banner */
+.review{background:var(--terra);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.review a{color:#fff;font-weight:600}
+
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:24px;min-height:84px}
+.hd .logo{text-decoration:none}
+.hd .logo img{height:54px;width:auto}
+.hd .logo .txt{font-weight:600;font-size:20px;text-decoration:none}
+.hd nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15px}
+.hd nav>a,.hd nav .dd>span{text-decoration:none;cursor:default}
+.dd{position:relative}
+.dd>span::after{content:" \25BE";font-size:11px}
+.dd .menu{display:none;position:absolute;top:100%;left:-16px;background:var(--bg);border:1px solid var(--line);padding:10px 0;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
+.menu a{display:block;padding:6px 18px;text-decoration:none}
+.menu a:hover{background:#ebe9e3}
+.menu a.new{color:var(--teal2);font-weight:600}
+.soc{display:flex;gap:12px}
+.soc svg{width:20px;height:20px}
+.mob{display:none;margin-left:auto}
+.mob summary{list-style:none;cursor:pointer;padding:10px;font-weight:500}
+.mob summary::-webkit-details-marker{display:none}
+.mob .panel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:16px clamp(16px,4vw,48px) 24px}
+.mob .panel a{display:block;padding:8px 0;text-decoration:none}
+.mob .panel b{display:block;margin-top:12px;font-weight:600}
+@media(max-width:1000px){.hd nav{display:none}.mob{display:block}.hd>.btn{display:none}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--teal) center/cover no-repeat;min-height:72vh;display:flex;align-items:center;padding:80px 0}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.hero .wrap{position:relative;width:100%}
+.hero p{font-size:18px;max-width:640px}
+
+/* grids */
+.cols{display:grid;gap:clamp(24px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.two{display:grid;gap:clamp(28px,5vw,72px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center}
+.card{background:#fff;padding:32px;border-radius:4px}
+.amt{font-size:42px;font-weight:500;color:var(--teal);line-height:1}
+.band{background:var(--teal);color:#fff}
+.band .small{color:#d5e6e6}
+.tan{background:#ebe7de}
+.photo{aspect-ratio:4/3;background:#c9d3cf center/cover no-repeat;border-radius:4px}
+.note{border-left:4px solid var(--terra);background:#fff;padding:14px 18px;font-size:14px;color:var(--muted);margin:24px 0}
+.strip{background:var(--teal);color:#fff;padding:14px 0;font-size:15px}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px}
+.strip .btn{padding:8px 26px;font-size:14px}
+
+/* accordion */
+details.q{border-top:1px solid var(--line);padding:6px 0}
+details.q:last-of-type{border-bottom:1px solid var(--line)}
+details.q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:19px;font-weight:500}
+details.q summary::after{content:"+";font-size:26px;line-height:1}
+details.q[open] summary::after{content:"\2212"}
+details.q summary::-webkit-details-marker{display:none}
+details.q div{padding:0 0 18px;max-width:820px}
+
+/* forms */
+form.sq{display:grid;gap:18px;max-width:640px}
+form.sq label{display:grid;gap:6px;font-size:14px}
+form.sq input[type=text],form.sq input[type=email],form.sq input[type=url]{font:16px Poppins,sans-serif;padding:12px 14px;border:1px solid #bbb;background:#fff;border-radius:2px}
+form.sq .chk{display:flex;gap:10px;align-items:flex-start}
+form.sq .chk input{margin-top:6px;width:18px;height:18px}
+.ok{display:none;background:#fff;padding:20px;border-left:4px solid var(--teal2)}
+
+/* footer */
+footer.site{background:var(--bg);border-top:1px solid var(--line);padding:64px 0 40px;font-size:15px}
+.ft{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.ft img{width:120px}
+.ft h4{font-weight:600;margin:0 0 10px;font-size:16px}
+.ft a{display:block;text-decoration:none;padding:3px 0}
+.ft input{font:15px Poppins,sans-serif;padding:11px 12px;border:1px solid #bbb;width:100%;margin-bottom:10px;background:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-header-button="Donate"><div id="hdr"></div>
+<main>
+<section class="hero" style="background-image:url('https://images.squarespace-cdn.com/content/v1/6234b8b4f3ca8045cd4f82db/1770745372297-WZV3MDUKP4J3VCV4T8BP/unsplash-image-fUnfEz3VLv4.jpg?format=2500w')"><div class="wrap">
+ <h1>The bill is written.<br>Now we take it to Olympia.</h1>
+ <p>REACH is working with legislative partners on a 2027 bill to protect personal and community use of entheogenic plants and fungi in Washington. Your gift funds the work of getting it passed.</p>
+ <p><a class="btn light" href="#zeffy">Give to the 2027 campaign</a></p>
+ <p class="small" style="color:#eee">Contributions or gifts to REACH WA are not deductible as charitable contributions for federal income tax purposes.</p>
+</div></section>
+
+<section><div class="wrap">
+ <h2 class="center">What your gift funds</h2>
+ <p class="center small">Sample amounts. The fundraising leads will confirm real figures before launch.</p>
+ <div class="cols" style="margin-top:40px">
+  <div class="card"><div class="amt">$25</div><p style="margin-top:14px">Printed bill summaries for one legislative district</p></div>
+  <div class="card"><div class="amt">$75</div><p style="margin-top:14px">One ambassador's travel to Olympia for Lobby Day</p></div>
+  <div class="card"><div class="amt">$150</div><p style="margin-top:14px">Materials for a community education session</p></div>
+  <div class="card"><div class="amt">$500</div><p style="margin-top:14px">The Lobby Day reception for legislators and staff</p></div>
+ </div>
+ <p class="center" style="margin-top:40px"><a class="btn" href="#zeffy">Give to the 2027 campaign</a></p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div class="photo" style="background-image:url('https://images.squarespace-cdn.com/content/v1/6234b8b4f3ca8045cd4f82db/1770747291168-1LN6IFD3PDH3UGW4VB6Y/unsplash-image-pT3X6IjYFzA.jpg?format=1500w')"></div>
+ <div>
+  <h2>Sponsor Lobby Day</h2>
+  <p style="font-size:18px">Thursday, February 4, 2027 · Olympia</p>
+  <p>Lobby Day puts REACH ambassadors face to face with Washington legislators and their staff. Sponsorship covers travel, printed materials and the day itself.</p>
+  <p><a class="btn light" href="#zeffy">Sponsor Lobby Day</a></p>
+  <p class="small">This card comes down after February 4.</p>
+ </div>
+</div></section>
+
+<section><div class="wrap center" style="max-width:760px">
+ <h2>Other ways to help</h2>
+ <p>Not ready to give today? Read the bill, or join the people working to pass it.</p>
+ <p style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" href="https://reachwa.org/bill">Read the bill</a><a class="btn" href="https://reachwa.org/get-involved">Get involved</a></p>
+</div></section>
+
+<section class="tan" style="padding:40px 0"><div class="wrap center">
+ <p style="margin:0">Contributions or gifts to REACH WA are not deductible as charitable contributions for federal income tax purposes.</p>
+ <p class="small" id="zeffy" style="margin:8px 0 0">In the live page, every give button opens REACH's Zeffy form.</p>
+</div></section>
+</main>
+<div id="ftr"></div><script>
+// Shared header and footer, written to match reachwa.org's live menu.
+// Proposed changes are marked in the menu with class "new".
+{
+const CDN='https://images.squarespace-cdn.com/content/v1/6234b8b4f3ca8045cd4f82db/';
+const L='https://reachwa.org';
+const about=[['Our Mission and Vision','/our-mission-and-vision'],['Our Values','/our-values'],['Our Team','/our-team'],['In the News','/in-the-news'],['REACH WA Info Sheets','/info-sheets'],['FAQ','/faq'],['Education','/education']];
+const action=[['2027 Bill','/bill'],["'26-'27 Lobby Day RSVP!",'/lobby-day-rsvp'],['Why Personal Use Matters','why-personal-use.html',1],['Legislative Toolkit','/legislative-toolkit'],['Resources','/resources'],['Upcoming Events','/events'],['Get Involved','/get-involved'],['Newsletter','/newsletter']];
+const href=(u,local)=>local?u:L+u;
+const items=a=>a.map(([t,u,n])=>`<a href="${href(u,n)}"${n?' class="new"':''}>${t}</a>`).join('');
+const ig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+const fb='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>';
+const btn=document.body.dataset.headerButton||'Take Action';
+const btnHref=btn==='Donate'?'donate.html':L+'/get-involved';
+document.getElementById('hdr').outerHTML=`
+<div class="review">Mockup for REACH WA Board review. This is not the live site.</div>
+<header class="site"><div class="wrap hd">
+ <a class="logo" href="#"><img src="${CDN}8622ec2d-e035-4978-a904-3d51fb95cda3/Reach+WA+logo+3%404x.png?format=500w" alt="REACH WA" onerror="this.outerHTML='<span class=txt>REACH WA</span>'"></a>
+ <nav aria-label="Main">
+  <a href="#">Home</a>
+  <div class="dd"><span tabindex="0">About</span><div class="menu">${items(about)}</div></div>
+  <div class="dd"><span tabindex="0">2026/2027 Action</span><div class="menu">${items(action)}</div></div>
+  <div class="soc"><a href="https://www.facebook.com/reach.wa/" aria-label="Facebook">${fb}</a><a href="https://www.instagram.com/reach.wa" aria-label="Instagram">${ig}</a></div>
+ </nav>
+ <a class="btn" href="${btnHref}">${btn}</a>
+ <details class="mob"><summary>Menu</summary><div class="panel"><a href="#">Home</a><b>About</b>${items(about)}<b>2026/2027 Action</b>${items(action)}<p style="margin-top:16px"><a class="btn" href="${btnHref}">${btn}</a></p></div></details>
+</div></header>`;
+document.getElementById('ftr').outerHTML=`
+<footer class="site"><div class="wrap ft">
+ <div><img src="${CDN}330cee46-5b7e-44a7-bd29-77c92a3f0447/Reach+WA+logo+1%402x.png?format=300w" alt="REACH WA"><p style="margin-top:14px"><b>REACH Washington</b><br>Responsible Entheogen Access &amp; Community Healing</p></div>
+ <div><h4>Quick Links</h4><a href="${L}/our-values">Our Values</a><a href="${L}/partners">Community Partners</a><a href="#">Coalition Letter</a><a href="${L}/faq">FAQ</a><a href="donate.html">Donate</a></div>
+ <div><h4>Stay in the loop</h4><a href="https://www.instagram.com/reach.wa">Instagram</a><a href="${L}/contact">Contact Us</a></div>
+ <div><h4>Newsletter</h4><input type="email" id="ftmail" placeholder="Email Address" aria-label="Email address"><a class="btn" href="${L}/newsletter">Stay Connected</a></div>
+</div></footer>`;
+}
+</script></body></html>
